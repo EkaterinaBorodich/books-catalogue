@@ -7,7 +7,7 @@ so they are restored after a page reload.
 Written in plain JavaScript (ES6+), HTML and CSS, with no frameworks or third-party libraries.
 Vite is used only as the build tool.
 
-**Live demo:** 
+**Live demo:** (https://books-catalogue-delta.vercel.app/)
 
 ## Task
 
