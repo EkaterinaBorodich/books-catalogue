@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search books with the Open Library API" />
+    <title>Library</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="./">
+          <span class="logo__icon">
+            <img src="/src/assets/book.svg" alt="" />
+          </span>
+          <span>
+            <span class="logo__title">The Library</span>
+            <span class="logo__subtitle">Discover your next favorite book</span>
+          </span>
+        </a>
+
+        <!-- Theme switch-->
+        <button class="theme-switch" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+          <img src="/src/assets/sun.svg" alt="" />
+          <img src="/src/assets/moon.svg" alt="" />
+          <span class="theme-switch__knob"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main container">
+      <section class="hero">
+        <h1 class="hero__title">Discover Your Next Great Read</h1>
+        <p class="hero__subtitle">
+          Search millions of books, build your personal library, and never lose track of what to read next.
+        </p>
+
+        <form class="search" id="search-form" role="search" novalidate>
+          <div class="search__field">
+            <img class="search__icon" src="/src/assets/search.svg" alt="" />
+            <input
+              class="search__input"
+              id="search-input"
+              aria-label="Search for books by title, author or keyword"
+              type="search"
+              name="query"
+              placeholder="Search for books by title, author or keyword…"
+              autocomplete="off"
+            />
+          </div>
+          <button class="button" type="submit">Find</button>
+        </form>
+      </section>
+
+      <div class="catalogue">
+        <section class="results" aria-label="Search results">
+          <div class="results__toolbar">
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+            <label class="filter">
+              <span>Author</span>
+              <select class="filter__select" id="author-filter" disabled></select>
+            </label>
+          </div>
+
+          <div class="book-grid" id="book-grid"></div>
+        </section>
+
+        <aside class="favorites" aria-labelledby="favorites-title">
+          <div class="favorites__header">
+            <img class="favorites__icon" src="/src/assets/heart.svg" alt="" />
+            <div>
+              <h2 class="favorites__title" id="favorites-title">Favorites</h2>
+              <p class="favorites__count" id="favorites-count"></p>
+            </div>
+          </div>
+          <p class="favorites__empty" id="favorites-empty">No favorites yet.</p>
+          <ul class="favorites__list" id="favorites-list"></ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        Powered by <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a>
+      </div>
+    </footer>
+    <!-- template for each book card -->
+      <template id="book-card-template">
+      <article class="book-card">
+        <div class="book-card__cover">
+          <img class="cover" alt="" loading="lazy" />
+          <div class="cover-placeholder" hidden>
+            <span class="cover-placeholder__badge"><img src="/src/assets/book.svg" alt="" /></span>
+            <span class="cover-placeholder__text">No cover</span>
+          </div>
+          <!-- Heart button-->
+          <button class="heart-button" type="button" tabindex="-1" aria-hidden="true">
+            <img class="heart heart--empty" src="/src/assets/heart.svg" alt="" />
+            <img class="heart heart--filled" src="/src/assets/heart-filled.svg" alt="" />
+          </button>
+        </div>
+        <div class="book-card__info">
+          <h3 class="book-card__title"></h3>
+          <p class="book-card__authors"></p>
+          <p class="book-card__year"></p>
+          <button class="favorite-button" type="button">Add to Favorites</button>
+        </div>
+      </article>
+    </template>
+    <!-- template for the book card in the favorites rows -->
+        <template id="favorite-item-template">
+      <li class="favorite-item">
+        <div class="favorite-item__cover">
+          <img class="cover" alt="" loading="lazy" />
+          <div class="cover-placeholder" hidden>
+            <span class="cover-placeholder__badge"><img src="/src/assets/book.svg" alt="" /></span>
+          </div>
+        </div>
+        <div class="favorite-item__info">
+          <p class="favorite-item__title"></p>
+          <p class="favorite-item__meta favorite-item__authors"></p>
+          <p class="favorite-item__meta favorite-item__year"></p>
+          <button class="favorite-item__remove" type="button">Remove</button>
+        </div>
+      </li>
+    </template>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
