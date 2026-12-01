@@ -383,6 +383,7 @@ a {
 .book-card__cover {
   position: relative;
   aspect-ratio: 2 / 3;
+  overflow: hidden;
   background-color: var(--secondary);
 }
 
